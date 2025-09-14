@@ -3,11 +3,12 @@ import cv2
 import numpy as np
 import torch
 from model import UNet  # <-- keep your UNet in model.py
+import os
 
 # ---------------- Load Model ----------------
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model = UNet().to(device)
-model.load_state_dict(torch.load("brain_tumor_segmentation_model.model.20", map_location=device))
+model.load_state_dict(torch.load("brain_tumor_segmentation_model.model_dice_lose.40.new", map_location=device))
 model.eval()
 
 # ---------------- Utils ----------------
@@ -37,10 +38,22 @@ def iou_score(pred, target):
     union = np.logical_or(pred, target).sum()
     return intersection / (union + 1e-8)
 
+
+# ----------------------------
+# Contour extraction
+# ----------------------------
+def extract_contours(image_np, mask):
+    mask_uint8 = (mask * 255).astype(np.uint8)
+    contours, _ = cv2.findContours(mask_uint8, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    overlay = image_np.copy()
+    cv2.drawContours(overlay, contours, -1, (0, 255, 0), 2)  # green contours
+    return overlay
+
 # ---------------- Streamlit UI ----------------
 st.title("🧠 Brain Tumor Segmentation (U-Net)")
 
 col1, col2 = st.columns(2)
+uploaded_mask = None
 with col1:
     uploaded_file = st.file_uploader("Upload Brain MRI Image", type=["jpg", "png", "jpeg"])
 with col2:

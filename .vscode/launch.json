@@ -1,0 +1,36 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+
+
+        {
+            "name": "Streamlit: Debug App",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "streamlit",
+            "args": [
+                "run",
+                "streamlit_app.py",        // your main streamlit file
+                "--server.port",
+                "8501",
+                "--server.address",
+                "localhost"
+            ],
+          
+        },
+         {
+            "name": "Run Tumor Segmentation",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/automated_test.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--test_folder", "C:\\Users\\sudhi\\Downloads\\Task01_BrainTumour\\Task01_BrainTumour\\brain_tumor_dataset\\dataset_2\\brisc2025\\segmentation_task\\test\\images",
+                "--mask_folder", "C:\\Users\\sudhi\\Downloads\\Task01_BrainTumour\\Task01_BrainTumour\\brain_tumor_dataset\\dataset_2\\brisc2025\\segmentation_task\\test\\masks",
+                "--output_folder", "C:\\Users\\sudhi\\Downloads\\Task01_BrainTumour\\Task01_BrainTumour\\brain_tumor_dataset\\dataset_2\\brisc2025\\segmentation_task\\test\\predicted_masks",
+                "--model_path", "${workspaceFolder}/brain_tumor_segmentation_model.model_dice_lose.40.new"
+            ],
+            "justMyCode": true
+        }
+    ]
+}
